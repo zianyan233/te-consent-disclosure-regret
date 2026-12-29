@@ -1,0 +1,60 @@
+{
+  "title": "Disclosing consent can create regret without crossing the assigned school",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Only Lean 4.36.0 (Std, -j1) is recorded: 24 axiom reports. Offline, use a trusted project root, preinstalled Lean 4.36.0 with Std and Python 3, and run `LEAN_PATH=. sh verify.sh`. The source script requires this setting and the standard Elan layout. Do not leave LEAN_PATH unset or empty: a generated portable wrapper may enter lake env and resolve or fetch the Mathlib Git dependency when a manifest and dependency tree are absent. That fallback is not tested. The script checks Lean and regression only. Build the PDF separately with a primed cache: `tectonic --only-cached --untrusted paper/main.tex`. Kernel checks cover histories, the one-bit reversal, the raised-score tie, the report partition, all nine exact adverse awards, and conditional proposal, first-trade, trajectory and disclosure lemmas. DA/TP foundations, lower-contour arguments, realization and the local hypotheses for arbitrary compatible real-score markets remain on paper. The standard-library regression compares dated EDA to serial DA plus TP on 4160 fixed-profile inputs and checks 24 histories in Example L.",
+  "problemSources": [
+    {
+      "label": "Chen and Möller · Theoretical Economics 19 (2024), 635–666 · §6 p.647 n.8",
+      "url": "https://doi.org/10.3982/TE4979"
+    },
+    {
+      "label": "Chen and Möller · journal text, §6, note 8 and Appendix C",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.3982/TE4979"
+    },
+    {
+      "label": "Definition 1, p. 642 · inference and regret",
+      "url": "https://www.econstor.eu/bitstream/10419/320249/1/1895105897.pdf#page=9"
+    },
+    {
+      "label": "Appendix C, Lemma 5, Case 3.2.2.1 · pp. 657–658",
+      "url": "https://www.econstor.eu/bitstream/10419/320249/1/1895105897.pdf#page=24"
+    },
+    {
+      "label": "Appendix B, Lemma 2 · p. 650",
+      "url": "https://www.econstor.eu/bitstream/10419/320249/1/1895105897.pdf#page=17"
+    },
+    {
+      "label": "Appendix C, Lemma 9 · pp. 660–662",
+      "url": "https://www.econstor.eu/bitstream/10419/320249/1/1895105897.pdf#page=27"
+    },
+    {
+      "label": "Dur, Gitmez and Yılmaz · School choice under partial fairness · TP and permanence",
+      "url": "https://doi.org/10.3982/TE2482"
+    },
+    {
+      "label": "Kesten · School choice with consent",
+      "url": "https://doi.org/10.1162/qjec.2010.125.3.1297"
+    },
+    {
+      "label": "Belykh · Non-Obvious Manipulability and Regret-Free Truth-Telling for the School Choice Problem",
+      "url": "https://doi.org/10.2139/ssrn.5196063"
+    },
+    {
+      "label": "Chen and Möller · working paper revised 2023",
+      "url": "https://doi.org/10.2139/ssrn.3896306"
+    },
+    {
+      "label": "Afacan, Dur, Gitmez and Yılmaz · Improving the deferred acceptance with minimal compromise",
+      "url": "https://doi.org/10.1016/j.geb.2025.12.001"
+    }
+  ],
+  "scope": "Counterexample to necessity in [Chen and Möller, Theoretical Economics 19(2), p. 647, n. 8](https://www.econstor.eu/bitstream/10419/320249/1/1895105897.pdf#page=14). In responsive EDA all four schools fill and the student has no justified envy, excluding Case 3.2.2.1. Without disclosure no deviation induces regret. For one feasible vector, the fixed report ABDC instead of ABCD is weakly safe for every compatible profile of strict orders and real scores, sometimes strictly better and sometimes tied. At the strict witness a single consent flip preserves the truthful matching and cutoffs but changes the gain to a loss. Paper proof with partial formalization; no classification, flexible-priorities result or priority claim. Offline replay from a trusted root: preinstall Lean 4.36.0 and Python 3; use `LEAN_PATH=. sh verify.sh`. An empty or unset path can trigger Lake in the portable wrapper."
+}

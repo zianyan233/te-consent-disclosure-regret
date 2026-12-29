@@ -1,0 +1,35 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Disclosure.partition' depends on axioms: [propext]
+'Disclosure.prefixLock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disclosure.lockedB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disclosure.allReports' depends on axioms: [propext, Quot.sound]
+'Disclosure.outsideBranch' depends on axioms: [propext]
+'Disclosure.emptyCertificate' depends on axioms: [propext, Quot.sound]
+'Disclosure.disclosure' depends on axioms: [propext, Quot.sound]
+'Disclosure.signal' depends on axioms: [propext]
+'Disclosure.histories' depends on axioms: [propext]
+'Disclosure.losses' depends on axioms: [propext]
+'Disclosure.propagate' depends on axioms: [propext]
+'Disclosure.noStop' depends on axioms: [propext]
+'Disclosure.obstruction' depends on axioms: [propext, Quot.sound]
+'Disclosure.reduceTrace' depends on axioms: [propext, Quot.sound]
+'Disclosure.enumComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disclosure.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disclosure.reportDomain' depends on axioms: [propext, Quot.sound]
+'Disclosure.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disclosure.appendTable' does not depend on any axioms
+'Disclosure.twoWorlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disclosure.flipOne' depends on axioms: [propext]
+'Disclosure.firstBlock' does not depend on any axioms
+'Disclosure.identifyJ' depends on axioms: [propext]
+'Disclosure.lifted' depends on axioms: [propext]
+ibxj ABCD: [('CDBBA-', 'jB'), ('BDCBA-', 'xD'), ('BBCDA-', '')] ABDC: [('D-ABBC', 'bD'), ('A-DBBC', '')]
+ixj ABCD: [('CDBBA-', 'jB'), ('BDCBA-', 'xD'), ('BBCDA-', '')] ABDC: [('D-ABBC', 'xD'), ('D-ABBC', 'iB'), ('D-ABBC', '')]
+Four full schools, no justified envy. Raising b at C,D to 13/14: B and B.
+120 strict orders; 65 prefixes: [16, 7, 9, 33] chain awards: [('AB', '-'), ('ABD', 'D'), ('ABDC', 'D'), ('BA', '-'), ('BAD', 'D'), ('BADC', 'D'), ('BDA', 'D'), ('BDAC', 'D'), ('BDCA', 'D')]
+Dated EDA vs serial DA + TP: 4160 full outcomes agree; 2080 own-bit pairs agree
+One hidden score and one list: 22791 ordinal inputs; compatible DA-to-EDA awards under ABDC: [('B->B', 2171), ('C->B', 121), ('D->A', 3179), ('D->B', 1831)]
+Interruption endpoints and simultaneous deletion: OK
+Example L: 24 histories OK
+exit=0

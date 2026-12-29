@@ -1,0 +1,635 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfstartview=Fit]{hyperref}
+\hypersetup{pdfauthor={Yuanhongde Wang},pdftitle={Disclosing consent can create regret without crossing the assigned school}}
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{.12in}
+\setlength{\textheight}{8.85in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\out}{\varnothing}
+\newcommand{\eda}{\operatorname{EDA}}
+\newcommand{\da}{\operatorname{DA}}
+\title{Disclosing consent can create regret\\without crossing the assigned school}
+\author{Yuanhongde Wang}
+\date{Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chen and M\"oller ask whether Case 3.2.2.1 of their proof characterizes
+when uncertainty about consent is needed for regret-free truth-telling
+under efficiency-adjusted deferred acceptance. We give a counterexample
+to necessity. Four schools fill their seats, the student has no justified
+envy, and the profitable deviation merely reverses two schools below her
+assignment. Disclosing others' consent makes this deviation weakly safe
+over all compatible preferences and real scores and strictly profitable
+somewhere. Changing just one consent bit preserves the truthful
+observation but reverses the gain. Another compatible score profile
+gives equality rather than a gain. The proof identifies a permanent
+student at the initial stable matching
+from the observed scores and the consent vector. A common prefix
+of two proposal histories then locks the occupants of a two-seat
+school. Two invariants for subsequent trades exclude every loss.
+\end{abstract}
+
+\section{Question and information}
+
+The question is in Chen and M\"oller \cite[\S6, p.~647, n.~8]{cm},
+referring to Appendix C, Lemma 5, pp.~654--659, especially
+pp.~657--658 and n.~12. Their Case 3.2.2.1 involves a school raised
+above the assignment, a single school of justified envy, no additional
+full school beyond those two and the assignment, and a score above
+the positive cutoff at the raised school. We ask about necessity in the sense of the disclosure experiment
+of \S6: can an observation outside this branch admit a plausible
+disclosure that destroys regret-freeness? This is not a question
+about always imposing universal consent, or about the separate
+extension to flexible priorities in \S7.
+
+Use the finite, strict, responsive model of \cite[\S\S2--3]{cm}.
+Each student ranks the schools and the outside option $\out$ of unlimited capacity;
+a list displays the acceptable prefix. At each school the scores
+are distinct reals in $(0,1)$, higher first. Consent is all or nothing.
+The rule is deterministic. Fix a student's true order $P$, scores,
+consent, the students, schools and capacities, the entire truthful matching $\mu$ and all cutoffs
+(minimum admitted score at a full school, zero otherwise). For a set
+$S$ of possible consent vectors of the others, let $F(S)$ consist of
+\emph{all} their score and report profiles and vectors in $S$ yielding
+this observation. Only the focal report changes in a replay. Regret
+through $R$ means
+\[
+  \forall f\in F(S),\quad \eda_i(R;f)\succeq_P\mu_i,
+  \qquad
+  \exists f\in F(S),\quad \eda_i(R;f)\succ_P\mu_i .
+\]
+This is Definition 1 of \cite[p.~642]{cm} with just the specified
+information about consent. At baseline $S$ contains every vector;
+full disclosure restricts it to a singleton. We suppress the always
+zero outside cutoff. There is no probability distribution here.
+
+To make the necessity question precise, write $G(S,R)$ for the
+conjunction above and $V$ for all vectors of other students' decisions.
+We exhibit one observation outside the case for which
+\[
+ \bigl(\forall T\ \neg G(V,T)\bigr)
+ \quad\text{and}\quad
+ \exists c\in V\ \exists R\ G(\{c\},R).
+\]
+The strict witness makes $c$ feasible. In particular $R$ is fixed
+before the universal quantifier over hidden profiles. We need not,
+and do not, claim an effect for every disclosure.
+
+\section{An observation outside the proposed case}
+
+Use student order $i,b,x,z,j,u$ throughout, schools $A,B,C,D$ of
+capacities $1,2,1,1$, and a consenting $i$. Set
+\[
+\begin{gathered}
+ P=ABCD,\quad R=ABDC,\qquad g_i=(3,3,6,6)/7,\\
+ \mu=(B,B,C,D,A,\out),\qquad \pi=(6,2,5,3)/7.
+\end{gathered}
+\]
+Write $c$ for the disclosure that $b,x,j$ consent and $z,u$ refuse.
+Write $c'$ for the same vector with $b$ refusing instead.
+
+\begin{theorem}\label{main}
+At this observation truth is regret-free without disclosure, but is
+regretted through $R$ after disclosing $c$. Both vectors are possible.
+Even fixing all the other reports and scores at one common profile,
+$R$ gives $A$ under $c$ and $D$ under $c'$.
+\end{theorem}
+Since $i$ scores below the cutoff at her only preferred school $A$,
+there is no justified envy by $i$. All four cutoffs are positive.
+Neither feature depends on the alternative report. Moreover, $R$
+does not raise any school across $B$. Thus even allowing a different
+deviation cannot put this observation into the proposed case.
+
+\paragraph{Strict gain and its reversal.}
+Use the following reports and priorities, assigning scores
+$6,5,4,3,2,1$ in sevenths from left to right in each priority row.
+\[
+\begin{array}{c|ccccc}
+  &b&x&z&j&u\\ \hline
+  &BD&DACB&DB&BA&CA
+\end{array}
+\qquad
+\begin{array}{c|l}
+ A& j\,u\,x\,i\,b\,z\\
+ B& x\,z\,j\,i\,b\,u\\
+ C& i\,x\,u\,j\,b\,z\\
+ D& i\,b\,x\,z\,j\,u
+\end{array}
+\]
+Here are the successive student-proposing deferred acceptance (DA)
+outcomes. An arrow deletes the indicated consenting interruption
+and restarts DA. A dash is $\out$.
+\[
+\begin{array}{c|l}
+P,\ c\text{ or }c' & CDBBA{-}\xrightarrow{jB}BDCBA{-}
+                                  \xrightarrow{xD}BBCDA{-}\\
+R,\ c & D{-}ABBC\xrightarrow{bD}A{-}DBBC\\
+R,\ c'& D{-}ABBC\xrightarrow{xD}D{-}ABBC\xrightarrow{iB}D{-}ABBC
+\end{array}
+\]
+For example, $z$ leaves $D$ for $B$, displacing $b$, who pushes
+$x$ from $D$ to $A$. Rejected at $A$ and $B$, student $i$ now
+either displaces $u$ at $C$, sending $u$ to $A$ and $x$ to $B$,
+or displaces $b$ at $D$. At truth $j$ is the last consenting
+interrupter rejected. Under $R$, $b$ was holding $D$ when $x$
+was rejected there. In particular the loss at $c'$ is not just a
+failure to gain.
+
+\paragraph{Why the guarantee is weak.}
+Keep $c$ and all five other lists, but raise $b$'s scores at $C,D$
+to $13/14$, leaving all other scores unchanged. This changes neither
+the observed cutoffs at $\mu$ nor $i$'s scores. Both reports now
+give the entire first line of the table: in particular $i$'s
+extra application to $D$ under $R$ cannot displace $b$. Hence
+even on the disclosed set a strict gain is not guaranteed. Neither
+of the two numerical profiles bounds the hidden scores in the proof.
+
+\paragraph{No undisclosed regret.}
+This follows from \cite[Theorem 1]{cm}. We give an independent
+check of the report split here that does not use their loss
+construction. A gain needs $A$ on the list. Delete $A$ from that
+list for purposes of classification. If the remainder does not begin
+with $B$, let all others accept only their observed assignments
+($u$ accepts nothing), at the displayed scores and $c'$. This gives
+$\mu$ at truth. Student $i$ loses: $A$ is unavailable, and $i$
+either remains outside or takes the first listed school among $C,D$.
+Indeed each other matched student is at her sole acceptable school,
+so no trading cycle is possible.
+For remainders $B,BD,BDC$, use the displayed profile under $c'$.
+The outcomes for $i$ by direct replay are
+\[
+\begin{array}{c|c}
+ AB,BA & \out\\
+ ABD,BAD,BDA,ABDC,BADC,BDAC,BDCA & D .
+\end{array}
+\]
+For remainder $BCD$, Proposition 1 of \cite{cm} keeps the assignment
+unchanged: the relative order weakly below $B$ is intact. For
+remainder $BC$, append $D$ at the end of the acceptable list.
+If the original replay wins, its initial DA matches $i$, since
+the trades described below cannot bring in an unmatched student.
+Hence adding $D$ changes no DA proposal. Along the same sequence
+of trades $i$ holds a seat above the appended option, so demands,
+eligibility and cycle choices are identical up to termination.
+A gain would therefore survive with remainder $BCD$, a contradiction.
+There are $16$ prefixes omitting $A$, and $3+4$ insertions of $A$
+into $BC$ or $BCD$. The other $42$ prefixes split into the nine
+in the table and $33$ simple losses. The argument covers arbitrary
+orders of unacceptable schools.
+
+\section{Tools for the unrestricted inference set}
+
+From now on fix any scenario compatible with $c$ and the observation,
+not necessarily the displayed score order. Write $p>_S q$ for
+higher score at $S$, not a preference. We use the top-priority
+(TP) implementation in \cite[Appendix A, p.~649]{cm} and
+\cite{dgy}. We recall the details relevant to the argument.
+
+Start at DA. A student demands a school if she prefers it to her
+current seat. She is eligible if she demands it and no higher-scoring
+refuser demands it. Draw arrows to all holders of schools for which
+she is eligible. Students on or reachable from directed cycles are
+temporary; the rest are permanent (the underdemand criterion;
+\cite[\S4.2 and Lemma 8]{dgy}). Indeed, repeatedly remove vertices
+without incoming edges. A surviving vertex has a surviving predecessor,
+so tracing predecessors eventually repeats a vertex; conversely no
+vertex reachable from a cycle can be the first such vertex removed. Permanence is shared
+by holders of the same school, and a permanent student never moves
+later. For each school retain only the highest-scoring temporary
+eligible demander, if any, as source of incoming arrows. Trade along
+a cycle of this reduced graph, then recompute. The outcome is EDA by all-or-nothing equivalence
+\cite[Proposition 2 and the discussion after Theorem 2]{dgy}.
+Trades strictly improve the participants, preserve school loads and
+never move an unmatched student. Partial stability is maintained:
+a refuser demanding a school ranks below every holder. Indeed
+this holds at DA, demands can only disappear, and any new holder
+must be eligible.
+
+Two observations will be used repeatedly. First, a cycle in the
+eligible graph prevents termination: every temporary vertex has a
+temporary predecessor, so following retained incoming edges in the
+finite temporary set produces a cycle. We need not show that a
+particular eligible cycle is selected. Second, if a temporary student
+demands a school, a lower scorer cannot enter it: eligibility of the
+entrant would imply eligibility of the higher scorer. This comparison
+also applies with several seats at the school. In particular the
+temporary student need not be selected for a trade: her demand alone
+prevents the lower-scoring entry.
+
+\begin{lemma}\label{initial}
+Either the deviation gives $B$, or all of the following hold
+at truthful DA:
+\begin{enumerate}
+\item $j$ is permanently at $A$, $u$ is outside, $x,z$ hold $B$,
+and $i,b$ split $C,D$;
+\item $x$ prefers $C$ to $B$ and $z$ prefers $D$ to $B$;
+\item $u$ wants $A$ and outranks every demander at $A$ among
+$i,b,x,z$ at that stage.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $i$ never holds $C$ on a truthful TP path, apply
+\cite[Lemma 2, p.~650]{cm}: at every school visited by $i$ the
+strict upper contour under $R$ is contained in the truthful one.
+Only the contour at $C$ expands. Thus we may assume a visit to $C$.
+In particular $i$ starts below $B$ and must trade into $B$.
+Both $B$ and $C$ are temporary initially: $B$ must trade, and
+$C$ either receives $i$ or loses her. A permanent incumbent
+would keep that seat throughout.
+
+Some initial permanent student must consent. To see this, the first
+TP trade improves the participants and hurts nobody. Individual
+rationality and nonwastefulness persist, so by student optimality
+of DA there must now be a blocking pair. Let the blocker outrank
+a holder at the disputed school. The blocker already demanded this
+school before the trade, so the lower holder must be new by DA
+stability. The blocker must consent (otherwise the entrant is
+ineligible) and be permanent (otherwise the entrant loses the
+top-priority comparison). Of the consenters,
+$i,b,x$ end at initially temporary schools $B,C$, so could not be
+permanent initially. Thus $j$ is permanent at $A$. The outside student
+is unchanged. Since $i>_B b$ by the observed cutoff, DA stability
+excludes $b$ at $B$, giving the stated seating. Improvement gives
+the two preferences. All four students outside $A$ who have real
+seats are temporary: $i$ must move, and $b,x,z$ must also move
+to reach their observed positions. The highest-scoring demander at $A$
+exists since $i$ wants it, and is eligible. If temporary, this
+student would make $j$ temporary. This leaves only $u$.
+\end{proof}
+
+Thus $j>_A u>_A i$. If $x$ or $z$ prefers $A$ to $B$, she ranks
+below $u$ at $A$. At truth, protection of $u$ implies that at
+any acceptable school $B,C,D$ her score is below its cutoff.
+Also, if $z$ prefers $C$ to $D$, then $x>_C z$ by protection of
+$z$ at $\mu$. We do not assume that $i$ has the highest score
+at $C$ or $D$.
+
+\section{The deviation at DA}
+
+For the deviation alone turn off $i$'s consent, using own-outcome
+invariance \cite{k,dgy}. We make no assertion about invariance
+of the other assignments. A loss requires that $i$ start and stay
+in $\{C,D\}$, moving at most once from $C$ to $D$: permuting
+acceptable schools preserves DA matchedness by strategy-proofness,
+and trades improve in order $R$. While $i$ is in these two schools,
+protection fills both $B$ seats above $i$. Hence
+\begin{equation}\label{Bset}
+       \text{the holders of }B\text{ are two of }x,z,j .
+\end{equation}
+Indeed $b$ is below $i$, and $u$ cannot hold $B$ by her truthful
+score bound and individual rationality.
+
+\begin{lemma}\label{DA}
+In testing a loss, after at most one initial trade it suffices to consider the following states of the deviation (the first state is at DA):
+\begin{itemize}
+\item At $C$: $i>_D b>_D z$, $u$ is outside, $z$ holds $B$,
+and $x$ holds $B$ or $D$ and demands $C$; $b$ holds $A$.
+\item At $D$: if $x$ will end at $B$, then $u$ does not hold $C$,
+and either $z$ holds $B$ or $z$ holds $C$ with
+$D\succ_z C\succ_z B$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+\emph{Start at $C$.}
+Truthful DA must also give $C$, since otherwise restoring the
+truth would obtain $D$, preferred under $R$, contrary to DA
+strategy-proofness. Thus $b$ holds $D$ at truthful DA, and
+$b>_D z$ since $z$ demands $D$. If $b>_D i$, truthful DA is stable
+also for $R$, and DA under $R$ is stable for $P$ (remove a demand
+at $D$). Student optimality in the two directions gives identical
+matchings. At this common matching $u$ still
+blocks every other demand at $A$, so $j$ is permanent: the only
+eligible incoming arrow is from the unmatched $u$. Student $i$
+is eligible for $B$ ($z$ holds it and $u$ cannot outscore $i$
+there if interested), and either $x$ or $z$ at $B$ is eligible for
+$C$ ($x$ wants it and beats any claim of $u$). Hence $i$ is on
+an eligible cycle. No trade can avoid $i$: it could only use
+$B,D$, but $b$ cannot enter $B$ ahead of temporary $i$.
+If the first trade does not give $B$ to $i$, it must exchange
+$i,b$ directly. Indeed $i$ then takes $D$; $b$ cannot take $B$,
+leaving only $C$. This gives the stated $D$ state, with $z$
+still at $B$ and $u$ outside.
+
+Suppose now $i>_D b$. At the new DA matching $D$ must have a
+holder above $i$. Neither $u$ nor $z$ can hold $D$: if acceptable
+to $u$, her score is below the truthful cutoff, the score of $z$,
+and $i>_D b>_D z$. Thus $B,B,D$ are occupied by $x,z,j$, with $z$
+at $B$. If $j$ holds $D$, she prefers $A$ to $D$, by
+truthful DA stability against $b$. If $x$ holds $D$, she prefers
+$B$ to $D$ by the same argument. Then $j>_B x$, so $j$ prefers
+$A$ to $B$ by truthful DA stability. Either way $j$ demands $A$
+and outranks $u$ there. Hence $b$ holds $A$ and $u$ is outside.
+Student $x$ wants $C$ in both arrangements.
+
+\emph{Start at $D$.}
+Suppose $x$ ends at $B$. She must be matched at DA and demand
+$C$ throughout, by improvement and Lemma~\ref{initial}. Hence $u$
+cannot hold $C$ at DA by stability. If $z$ is not at $B$, its
+occupants are $j,x$. If $z$ holds $C$, then $z>_C x$, so $z$
+prefers $D$ to $C$ by protection at truth. We still have to
+exclude $B\succ_z C$; this is included in the worse-seat
+argument below. If $z$ holds $A$
+and prefers it to $B$, then $u$ outranks her there and demands it,
+a contradiction: $u$ is outside in this event.
+
+It remains to exclude $z$ outside or holding a seat worse than
+$B$. This is where the history of proposals matters. In either
+case $j>_B z$, forcing $A\succ_j B$ by truthful DA stability.
+Run DA with just $AB$ for $i$ and denote the result by $\alpha$.
+We may postpone $i$'s next proposal in either run until this
+prefix has finished, by the order independence of proposing DA.
+Student $i$ has been rejected twice; each other student is weakly
+better off at $\alpha$ than at truthful DA (only further rejections
+can follow). Here order independence concerns only DA outcomes,
+not the dates of interruptions. Indeed, in any sequential run, at
+the first rejection of a pair in a stable matching the school would
+hold a full quota of higher applicants. None could have a better
+seat in that matching, since that would require an earlier rejection
+of a matched pair. At least one would therefore block. With no such
+rejection and a stable terminal outcome, every order gives the
+student-optimal matching.
+
+In particular $j$ has at least $A$, in her ranking,
+so she is not at $B$. Thus $x,z$ hold $B$: the two rejections of $i$ put
+both holders above $i$ at $B$, excluding $b$ and $u$.
+Since $x$ demands $C$,
+it is held by $b$ or $j$ above $x$: $u$ cannot do so.
+
+Continue from $\alpha$ with $i$ applying to $D$. Until the first
+displacement at $B$, it is still $x,z$ there. Only $j$ could
+displace either one, since $i$ does not return and $b,u$ cannot.
+But for $j$ to apply there she must be rejected at $A$.
+This cannot already have happened at $\alpha$ since she has
+at least $A$ there. Only $b$ could cause that rejection while
+$x,z$ remain at $B$, since $j>_A u$. But until $B$ changes, $C$ always holds one
+of $b,j$: $u$ is too low, $i$ finishes at $D$ and never applies
+to $C$, and the held score only rises. At the first such rejection one of $b,j$ would have to be
+free to propose and the other already at $A$. Neither could hold $C$.
+This proves the claim.
+\end{proof}
+
+\section{Two invariants excluding a loss}
+
+\paragraph{While $i$ holds $C$.}
+In the first state of Lemma~\ref{DA} maintain that $u$ is outside,
+$z$ is at $B$, and $x$ at $B$ or $D$ wants $C$. Student $i$ is
+eligible for $B,D$ since the other refusers are $z,u$ and
+$i>_D b>_D z$. Either $x$ is eligible for $C$ or a higher
+demanding $z$ is. This gives an eligible two-cycle with $i$.
+Thus $i$ is temporary and the process cannot stop.
+
+If $i$ stays at $C$ for the step, $z$ cannot take $D$ ahead
+of $i$ and cannot improve to $A$: if she wanted $A$ from $B$,
+$u$ would block her by Lemma~\ref{initial}. Thus she stays
+at $B$. The occupant $b$ of $A$ cannot
+move to $B$ or $D$ ahead of temporary $i$, so $A$ stays fixed too.
+Here $b$ starts at $A$ by Lemma~\ref{DA}; retaining $b$ there
+is part of the induction.
+
+Finally, if $x$ moves from $B$ to $D$ with $D\succ_x C$,
+then $x$ wanted $D$ at truthful DA. So $i>_D b>_D x$, and
+temporary $i$ prevents this move. The invariant follows; $u$
+cannot trade in from outside. Consequently any loss must end
+at $D$.
+
+\paragraph{While $i$ holds $D$.}
+If $z$ ends at $B$, she wants $D$ and is eligible there since
+$u$ cannot outrank her when demanding $D$. Student $i$ is
+eligible for $B$. This two-cycle rules out termination. Otherwise
+$x$ ends at $B$ by \eqref{Bset}. From now on condition on this
+last possibility: throughout the deviation $x$ is matched and
+wants $C$. We prove that
+\begin{equation}\label{inv}
+ u\text{ is not at }C,\qquad
+ z\text{ is at }B\quad\text{or}\quad
+ \bigl(z\text{ is at }C,\ D\succ_z C\succ_z B\bigr).
+\end{equation}
+For a DA start at $D$ this was proved in Lemma~\ref{DA}.
+For the direct exchange in its proof it is immediate. For a
+transition out of the first state in that lemma, $u$ stays
+outside. If $z$ changes seats she cannot take $A$ by $u$'s
+protection, or $D$ since $i$ takes it. Entering $C$ improves
+on $B$. If $C\succ_z D$, then $x>_C z$ by protection of $z$
+at truth, and $x$ is temporary before the step since $i$ is on
+a cycle and eligible for $x$'s school. Hence $z$ cannot enter
+in this case.
+
+Under \eqref{inv}, if $z$ is at $B$ we have the two-cycle
+above. If $z$ is at $C$, the following is an eligible cycle:
+\[
+                 i\longrightarrow x\longrightarrow z\longrightarrow i .
+\]
+Indeed $x$ holds $B$, $z$ does not want $B$, and the relevant
+claims of $u$ are below the three incoming scores. Thus $i$
+is temporary. Student $x$ is also temporary
+in the three-cycle and whenever she shares $B$ with $z$.
+It remains to check the possibility that $z$ holds $B$ and
+$x$ holds $A$, since $i$ need not be eligible for $A$.
+
+Since $x$ ends at $B$, a visit to $A$ requires $B\succ_x A$.
+She cannot have entered $A$ from
+$B$ or $C$. In a DA start at $D$ with $x$ at $A$, the $B$
+holders are $j,z$. Since $x$ wants $B$, $j>_B x$, so
+$A\succ_j B$. Thus $j$ wants $A$ and is eligible there unless
+blocked by $u$ or $z$. Student $j$ outranks $u$, and $z$,
+if interested from $B$, is below $u$ by Lemma~\ref{initial}.
+The third refuser $i$ is also below $j$ at $A$.
+Hence $j$ at the temporary school $B$ points to $x$. This
+argument continues as long as $x$ remains at $A$. At the transition
+from $C$ to $D$, $x$ could in principle enter $A$ from $D$
+with $B\succ_x A\succ_x D$. In that case $x$ was at $D$ in
+deviation DA (she cannot have moved there from $B$), so again
+$j>_B x$ and the same argument applies. These exhaust the ways to be at
+$A$: while $i$ holds $D$, $x$ cannot come from $D$, and an unmatched
+student never enters.
+
+It follows that $u$ cannot enter $C$ ahead of temporary $x$.
+Neither can $z$ if $C\succ_z D$. In a move from $B$ to $C$ the
+remaining comparison $C\succ_z B$ follows by improvement.
+Student $z$ cannot become unmatched, and cannot enter $A$:
+this would entail $A\succ_z B$, so $u$ would outrank her at
+$A$. In the resulting state $u$ is neither at $B$ by \eqref{Bset},
+nor at $C$ by the comparison just proved, nor at $D$ or $A$,
+so she would block. This preserves \eqref{inv}. The cycle at
+every such state contradicts termination, completing the proof
+of Theorem~\ref{main}.
+
+\section{Comparison and verification}
+
+\paragraph{Where the construction differs.}
+In the illustration in \cite[\S6 and pp.~645--646]{cm}, the student
+raises $s_1$ above the outside option, her observed assignment.
+Here $B$ stays second and the acceptable set is unchanged. In their Lemma 5
+branch one can specify a refusal to obstruct a particular trade.
+Here even that branch's observation conditions fail. The nearest
+lower-order argument is instead \cite[Lemmas 6--9]{cm}.
+In Lemma 9, Step 1 on pp.~661--662, the loss construction selects
+consent from all other students. An existential loss in the union
+of the inference sets need not survive intersection with a given
+vector. Our loss uses a refusal by $b$, and our safety proof uses
+the opposite decision together with protection of $u,z$. In
+particular it recovers a permanent student at another school
+and uses a common-prefix DA obstruction to prevent a protected
+demand for $B$. Neither relabeling the three-student illustration
+nor substituting into the all-consent construction gives this
+argument. The TP results of \cite{dgy} supply the implementation
+and permanence, not a comparison of these two information sets.
+The comparison of non-obvious manipulability and regret-free
+truth-telling in \cite{be} concerns implications between properties
+of rules. Likewise, a profitable lower-order manipulation at a
+particular profile, as in \cite[Proposition 4]{adgy}, would yield only the
+strict witness, not safety across a disclosure. We vary information
+at one observation under one rule. We give a negative answer, not a
+classification of all sensitive observations or a priority claim.
+
+\paragraph{Reproduction.}
+The file \texttt{Key.lean} uses Lean 4.36.0 and Std only.
+The numerical school codes are $0,1,2,3,4$ in order $A,B,C,D,\out$.
+The students are indexed from zero in display order.
+Within each synchronous DA run, mark a student held at a school
+when another applicant is rejected there. A later rejection of
+that marked student at the school records the pair if she consents.
+Keep the latest nonempty batch; delete it from the starting lists
+of the run and repeat, stopping if there is no batch
+\cite[\S2.1]{cm}. At most 24 pairs occur, so fuel 25 suffices
+both within a run (each continuing step rejects at least one
+application) and for the number of runs. Exhaustion returns no
+answer. The checks \texttt{signal}, \texttt{histories} and
+\texttt{losses} cover the displayed score data, both full histories
+under both vectors and the exact awards for the nine adverse reports.
+The check \texttt{flipOne} isolates the single bit and both
+awards, and \texttt{lifted} verifies the alternative scores in
+fourteenths, their induced orders, signal and two histories.
+The check \texttt{outsideBranch} computes the empty envy set,
+positive cutoffs and unchanged prefix. The checks \texttt{enumComplete} and \texttt{complete} prove by
+induction that every duplicate-free list drawn from the four school
+codes occurs. The checks \texttt{partition} and \texttt{reportDomain}
+verify the count, absence of duplicates, the split $23+9+33$ and the
+numerical loss tests. The induction \texttt{prefixLock} takes local proposal
+implications as hypotheses. In \texttt{lockedB} the obstruction to
+a first rejection of $j$ at $A$ follows from a free proposer,
+the two possible roles of $b,j$ at $A$, and one of them holding $C$.
+The score comparisons giving these alternatives are paper arguments.
+The lemma \texttt{firstBlock} derives a permanent consenter from
+a blocking pair after a trade using initial stability, diminishing
+demands, transitive priorities and TP selection. Given permanence
+and temporary occupancy at $B,C$, \texttt{identifyJ} locates $j$.
+The existence of the blocking pair uses DA optimality on paper.
+
+\paragraph{Conditional part of the formalization.}
+Use one space of compatible hidden scenarios, a payoff in school
+codes (smaller is better for $i$), and a predicate selecting the
+disclosed scenarios. The theorem \texttt{comparison} concludes that
+no valid prefix induces regret on the whole space, $R$ induces regret
+on the selected subtype, and some scenario outside it gives $D$ under
+$R$. Besides the hidden-report inputs above and the realized strict
+gain, it requires \texttt{TraceFacts} for each disclosed scenario.
+The refinement \texttt{twoWorlds} uses just two fixed loss
+profiles. It takes individual rationality at $A$, preservation of $B$
+for the $BCD$ remainder and survival of a gain upon appending $D$
+to a $BC$ remainder as inputs. The check \texttt{appendTable}
+verifies the list extension; the proof combines these hypotheses
+and the two payoff tables to discharge the report split.
+For awards $A,B$ take just the terminal state. For a putative loss
+take the deviation path of Lemma~\ref{DA}, dropping the first direct
+exchange if applicable. The score field records the terminal school,
+not the student's priority score.
+
+The check \texttt{reduceTrace} proceeds backwards from a putative
+loss. Matchedness rules out $\out$. The local cycle test rules out
+a terminal $D$ with $z$ at $B$, and the seat restriction then gives
+$x$ at $B$ for any remaining terminal $D$. If the path ends at $C$,
+it was always at $C$. These implications activate the appropriate
+entry and transition hypotheses. In \texttt{obstruction} the induction
+now goes forwards: \texttt{Front} records the $C$ phase, \texttt{GoodZ}
+the alternatives for $z$ in \eqref{inv}, with $a=(B\succ_z C)$ and
+$d=(C\succ_z D)$. The field \texttt{link} means that $i$ belongs to
+an eligible cycle. The inductive conclusion contradicts termination.
+The market interpretation of prefixes, realization of the examples,
+real-score inference, DA and TP results, and derivation of the local
+cycle, entry, protection and proposal hypotheses remain paper
+arguments. The kernel does not search over hidden real scores.
+
+\paragraph{Offline checks.}
+Use a trusted copy of the project root, a preinstalled Lean 4.36.0
+toolchain (including Std), and local Python 3. For offline replay run
+\begin{center}
+\texttt{LEAN\_PATH=. sh verify.sh}
+\end{center}
+The nonempty, trusted \texttt{LEAN\_PATH} is essential for the
+portable wrapper. If unset or empty, that wrapper can invoke
+\texttt{lake env}. A package declaring a Git dependency on Mathlib
+without a manifest or bundled dependencies may then fetch packages
+and write files, even though this file imports only Std. Do not use
+that fallback offline. The source script checks the path first and
+uses the installed 4.36.0 binary directly in the standard Elan layout.
+The script checks Lean and the regression only.
+Only 4.36.0 is reported here (single thread, 24 axiom reports).
+The regression uses only the standard library and does not require
+particular interpreter flags. It dates each application and rejection
+to test the interruption interval, including its left endpoint but
+not the right. Separately it runs serial DA and TP, pruning sources
+from the eligibility graph before choosing incoming edges.
+For the displayed lists of the five others and the original priorities,
+the two implementations agree on the full final matching for
+$65\cdot 2^6=4160$ inputs. Toggling $i$'s consent preserves her
+award in all 2080 pairs.
+
+A separate stress test fixes $c$ but varies hidden data. Change one
+other student's score at a school not assigned to her in $\mu$ to an
+odd multiple of $1/14$ in $(0,1)$. Keep only changed priority orders,
+counting each once. Independently replace at most one other student's
+list by any acceptable prefix. Of $71\cdot321$ inputs, 7302 reproduce
+$\mu$ and hence the original cutoffs. Under $R$ the DA-to-EDA counts
+are $B\to B:2171$, $C\to B:121$, $D\to A:3179$, and $D\to B:1831$.
+These finite tests cannot establish safety over all compatible markets.
+
+Build the PDF separately with Tectonic and a primed cache:
+\begin{center}
+\small\texttt{tectonic --only-cached --untrusted paper/main.tex}
+\end{center}
+
+\paragraph{A timing check independent of the theorem.}
+For clarity about successive deletions, consider a different example
+$L$ with students $i,x,y,w,z$, seats $(1,1,2)$, priority lists
+$wyzix,izwxy,ixwyz$ at $A,B,C$, and other reports $AC,CA,CBA,AB$.
+Let $i,z$ consent, and allow either bit for each of $x,y,w$.
+At $ABC$ the successive outcomes are
+$BCAC{-}\xrightarrow{zA}BCAC{-}\xrightarrow{iA}BACC{-}$.
+At $AC$ or $ACB$, if $y$ consents the sequence is
+$CC{-}AB\xrightarrow{yA}CC{-}BA$. Otherwise each run ends at
+$CC{-}AB$. The deletion order is $zA,iA$ if $w$ refuses, but
+$zA,wC,iA$ if $w$ consents. In the latter case after deleting
+$zA$, $z$ starts at $B$, and $w$ is still held at $C$ when
+$y$ loses that school; $w$ subsequently loses it to $i$.
+The regression checks these 24 histories separately. This
+three-school calculation is not the counterexample.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{cm} Y. Chen and M. M\"oller.
+\href{https://doi.org/10.3982/TE4979}{Regret-free truth-telling in school choice with consent}.
+\emph{Theoretical Economics} 19(2) (2024), 635--666.
+\href{https://www.econstor.eu/bitstream/10419/320249/1/1895105897.pdf\#page=14}{Question, p.~647, note 8};
+\href{https://onlinelibrary.wiley.com/doi/full/10.3982/TE4979}{journal text}.
+\bibitem{dgy} U. Dur, A. A. Gitmez and {\"O}. Y{\i}lmaz.
+\href{https://doi.org/10.3982/TE2482}{School choice under partial fairness}.
+\emph{Theoretical Economics} 14 (2019), 1309--1346.
+\bibitem{k} O. Kesten.
+\href{https://doi.org/10.1162/qjec.2010.125.3.1297}{School choice with consent}.
+\emph{Quarterly Journal of Economics} 125 (2010), 1297--1348.
+\bibitem{be} A. Belykh.
+\href{https://doi.org/10.2139/ssrn.5196063}{Non-Obvious Manipulability and Regret-Free Truth-Telling for the School Choice Problem}.
+SSRN 5196063 (2025).
+\bibitem{adgy} M. O. Afacan, U. Dur, A. A. Gitmez and {\"O}. Y{\i}lmaz.
+\href{https://doi.org/10.1016/j.geb.2025.12.001}{Improving the deferred acceptance with minimal compromise}.
+\emph{Games and Economic Behavior} 156 (2026), 64--81.
+\end{thebibliography}
+\end{document}
