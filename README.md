@@ -1,5 +1,7 @@
 # Disclosing consent can create regret without crossing the assigned school
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25834346)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 Counterexample to necessity in [Chen and Möller, Theoretical Economics 19(2), p. 647, n. 8](https://www.econstor.eu/bitstream/10419/320249/1/1895105897.pdf#page=14). In responsive EDA all four schools fill and the student has no justified envy, excluding Case 3.2.2.1. Without disclosure no deviation induces regret. For one feasible vector, the fixed report ABDC instead of ABCD is weakly safe for every compatible profile of strict orders and real scores, sometimes strictly better and sometimes tied. At the strict witness a single consent flip preserves the truthful matching and cutoffs but changes the gain to a loss. Paper proof with partial formalization; no classification, flexible-priorities result or priority claim. Offline replay from a trusted root: preinstall Lean 4.36.0 and Python 3; use `LEAN_PATH=. sh verify.sh`. An empty or unset path can trigger Lake in the portable wrapper.
